@@ -4,11 +4,29 @@ import './Projects.css'
 const Projects = () => {
   const projects = [
     {
-      title: "E-commerce Application for Optics Store",
-      role: "Frontend Developer",
-      description: "Developed a full-stack e-commerce platform where users can browse, search, and order products. The app includes user/admin login systems and many necessary features.",
-      tech: ["HTML", "CSS", "JavaScript", "React.js", "Node.js", "Firebase"],
-      link: "https://www.arameyecare.com"
+      title: "Cyber Attack Prediction",
+      role: "Machine Learning Developer",
+      description: "A machine learning project focused on predicting cyber attacks using various classification algorithms and real-world network traffic datasets. The model helps in early detection and prevention of potential cyber threats.",
+      tech: ["Python", "Scikit-learn", "Pandas", "NumPy", "Jupyter Notebook"],
+    },
+    {
+      title: "Plant Disease Detection",
+      role: "Deep Learning Developer",
+      description: "A deep learning project for identifying plant diseases from leaf images using convolutional neural networks (CNNs). The system assists farmers in early diagnosis and management of plant health.",
+      tech: ["Python", "TensorFlow", "Keras", "OpenCV", "Jupyter Notebook"],
+    },
+    {
+      title: "Poultry Project – Mobile Application",
+      role: "Full Stack Developer (Intern)",
+      description: "Developed during my internship at CubeAI Solution Private Limited, this mobile app helps poultry farm owners manage their operations, track inventory, and monitor livestock health efficiently.",
+      tech: ["React Native", "Node.js", "Express.js", "MongoDB"],
+    },
+    {
+      title: "CBEloan – Loan Website",
+      role: "Full Stack Developer (Intern)",
+      description: "A real-world web application for loan management, built during my internship at CubeAI Solution Private Limited. The platform allows users to apply for loans, track status, and manage repayments.",
+      tech: ["React.js", "Node.js", "Express.js", "MongoDB"],
+      link: "https://cbeloans.com/",
     },
     {
       title: "Cashman – Mobile Application",

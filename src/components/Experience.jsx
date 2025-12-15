@@ -5,6 +5,18 @@ const Experience = () => {
   const experiences = [
     {
       type: "work",
+      title: "Full Stack Developer Trainee (Intern)",
+      company: "CubeAI Solution Private Limited",
+      period: "2025 Sep - present",
+      description: "Worked as a full stack developer trainee, contributing to two real-world projects during my internship.",
+      achievements: [
+        "Developed a Poultry Project mobile application",
+        "Built the CBEloan website for loan management",
+        "Gained hands-on experience in both frontend and backend development"
+      ]
+    },
+    {
+      type: "work",
       title: "Frontend Developer",
       company: "Freelance Projects",
       period: "2023 - Present",
