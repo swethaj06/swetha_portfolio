@@ -5,54 +5,56 @@ import './Skills.css';
 const Skills = () => {
   const skillCategories = [
     {
+      title: 'Programming Languages',
+      icon: '💻',
+      skills: [
+        { name: 'C', level: 85 },
+        { name: 'Java', level: 80 },
+        { name: 'Python', level: 90 }
+      ],
+      color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+    },
+    {
       title: 'Frontend',
       icon: '🎨',
       skills: [
-        { name: 'React Native', level: 85 },
-        { name: 'React JS', level: 90 },
         { name: 'HTML', level: 95 },
         { name: 'CSS', level: 90 },
+        { name: 'React', level: 90 },
+        { name: 'React Native', level: 85 },
         { name: 'JavaScript', level: 88 },
-        { name: 'Bootstrap', level: 85 },
-        { name: 'Tailwind CSS', level: 87 }
+        { name: 'Bootstrap', level: 85 }
       ],
-      color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+      color: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
     },
     {
       title: 'Backend',
       icon: '⚙️',
       skills: [
-        { name: 'Firebase', level: 82 },
-        { name: 'Node JS', level: 85 },
-        { name: 'Express JS', level: 83 },
-        { name: 'Flask', level: 80 },
-        { name: 'SQL', level: 85 }
-      ],
-      color: 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
-    },
-    {
-      title: 'AI & ML',
-      icon: '🤖',
-      skills: [
-        { name: 'Machine Learning', level: 88 },
-        { name: 'Deep Learning', level: 85 },
-        { name: 'Computer Vision', level: 83 },
-        { name: 'NLP', level: 82 },
-        { name: 'Python', level: 92 },
-        { name: 'Java', level: 80 }
+        { name: 'Node.js', level: 85 },
+        { name: 'Firebase', level: 80 }
       ],
       color: 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
     },
     {
-      title: 'Tools & Others',
-      icon: '🛠️',
+      title: 'Database',
+      icon: '🗄️',
       skills: [
-        { name: 'Git', level: 88 },
-        { name: 'GitHub', level: 90 },
-        { name: 'Power BI', level: 80 },
-        { name: 'Visual Studio', level: 85 }
+        { name: 'Firebase', level: 80 },
+        { name: 'MySQL', level: 75 }
       ],
       color: 'linear-gradient(135deg, #fa709a 0%, #fee140 100%)'
+    },
+    {
+      title: 'Tools',
+      icon: '🛠️',
+      skills: [
+        { name: 'VS Code', level: 90 },
+        { name: 'Git', level: 88 },
+        { name: 'GitHub', level: 90 },
+        { name: 'Power BI', level: 80 }
+      ],
+      color: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
     }
   ];
 
@@ -86,9 +88,27 @@ const Skills = () => {
       >
         <h2 className="section-title">Technical Skills</h2>
         <p className="section-subtitle">
-          My technical expertise spans across various domains of modern software development
+          Programming, Frontend, Backend, Database, Tools
         </p>
       </motion.div>
+      {/* Soft Skills, Leadership, Achievements */}
+      <div className="skills-header" style={{marginTop: '3rem'}}>
+        <h2 className="section-title">Soft Skills</h2>
+        <ul style={{color:'#e0e0e0', fontSize:'1.1rem', marginBottom:'2rem'}}>
+          <li>Communication</li>
+          <li>Leadership and Teamwork</li>
+        </ul>
+        <h2 className="section-title">Leadership</h2>
+        <ul style={{color:'#e0e0e0', fontSize:'1.1rem', marginBottom:'2rem'}}>
+          <li>NCC Air Wing Cadet, KEC (2023-2026)</li>
+          <li>Executive Member of I-BIzan Club</li>
+        </ul>
+        <h2 className="section-title">Achievements</h2>
+        <ul style={{color:'#e0e0e0', fontSize:'1.1rem'}}>
+          <li>2nd prize in KEC - AI department Ideathon</li>
+          <li>1st Prize in Visionary Vibes - Web Designing</li>
+        </ul>
+      </div>
 
       <motion.div
         className="skills-container"

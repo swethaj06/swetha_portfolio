@@ -1,89 +1,68 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import './Navbar.css';
+import React, { useState, useEffect } from 'react'
+import './Navbar.css'
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-
-      // Update active section based on scroll position
-      const sections = ['home', 'skills', 'experience', 'projects', 'contact'];
-      const current = sections.find(section => {
-        const element = document.getElementById(section);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          return rect.top <= 100 && rect.bottom >= 100;
-        }
-        return false;
-      });
-      if (current) setActiveSection(current);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      setIsScrolled(window.scrollY > 50)
     }
-  };
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   const navItems = [
-    { id: 'home', label: 'Home' },
-    { id: 'skills', label: 'Skills' },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'contact', label: 'Contact' }
-  ];
+    { name: 'Home', href: '#home' },
+    { name: 'About', href: '#about' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Experience', href: '#experience' },
+    { name: 'Contact', href: '#contact' }
+  ]
 
   return (
-    <motion.nav
-      className={`navbar ${scrolled ? 'scrolled' : ''}`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="navbar-container">
-        <motion.div
-          className="navbar-logo"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <span className="logo-text">Swetha J</span>
-        </motion.div>
-
-        <div className="navbar-menu">
-          {navItems.map((item, index) => (
-            <motion.button
-              key={item.id}
-              className={`nav-item ${activeSection === item.id ? 'active' : ''}`}
-              onClick={() => scrollToSection(item.id)}
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
+    <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
+      <div className="container">
+        <div className="navbar-content">
+          <a href="#home" className="logo">
+            <span className="logo-text">SWETHA</span>
+            <span className="logo-dot">.</span>
+          </a>
+          
+          <div className={`nav-links ${isMenuOpen ? 'active' : ''}`}>
+            {navItems.map((item) => (
+              <a 
+                key={item.name} 
+                href={item.href}
+                onClick={() => setIsMenuOpen(false)}
+              >
+                {item.name}
+              </a>
+            ))}
+            <a 
+              href="/swetha_resume.pdf" 
+              className="btn btn-resume"
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              {item.label}
-              {activeSection === item.id && (
-                <motion.div
-                  className="active-indicator"
-                  layoutId="activeIndicator"
-                  transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                />
-              )}
-            </motion.button>
-          ))}
+              Download Resume
+            </a>
+          </div>
+
+          <button 
+            className="menu-toggle"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            <span className={`bar ${isMenuOpen ? 'active' : ''}`}></span>
+            <span className={`bar ${isMenuOpen ? 'active' : ''}`}></span>
+            <span className={`bar ${isMenuOpen ? 'active' : ''}`}></span>
+          </button>
         </div>
       </div>
-    </motion.nav>
-  );
-};
+    </nav>
+  )
+}
 
-export default Navbar;
+export default Navbar
