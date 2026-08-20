@@ -19,7 +19,7 @@ const About = () => {
       year: "2019 – 2020",
       institution: "Nivedha Matric Hr.Sec.School",
       degree: "10th Standard",
-      details: "Percentage: 90.0%"
+      details: "Percentage: 91.0%"
     }
   ]
 
